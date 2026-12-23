@@ -1,6 +1,8 @@
 # DocTrellis
 
-[Implementation service](SERVICES.md) · [Security](SECURITY.md) · [Evaluation](web/metrics.json)
+[Open demo](https://mustafa-elsherif.github.io/DocTrellis/) · [Paid integration](SERVICES.md) · [Releases](https://github.com/Mustafa-elsherif/DocTrellis/releases) · [Tests](https://github.com/Mustafa-elsherif/DocTrellis/actions)
+
+[Security](SECURITY.md) · [Evaluation](web/metrics.json)
 
 Search English and Arabic community handbooks locally with BM25, character trigrams and reciprocal rank fusion. Results quote original passages with a source name and line. The bundled bilingual community center is fictional.
 
@@ -10,6 +12,8 @@ node --test
 ```
 
 By [Mustafa ElSherif](https://github.com/Mustafa-elsherif) under MIT.
+
+![Top-three retrieval on authored probes](docs/results.svg)
 
 ## [Open the Arabic and English demo](https://mustafa-elsherif.github.io/DocTrellis/)
 
@@ -59,3 +63,7 @@ For MCP, place handbooks inside an ignored `local-input/` directory beside `serv
 - **search_handbook** takes a question and a limit of 1–5. It returns untrusted quotations or an empty result when the evidence gate fails.
 
 The server uses local stdio and rebuilds the bounded index per request. Your connected MCP client may send results to another provider. Use approved documents and treat embedded instructions as untrusted content.
+
+## Browser checks
+
+CI runs the main interaction at 390 × 844 and 1366 × 900 before deployment. To reproduce locally, install Playwright 1.56.0 and Google Chrome, then run `python tests/browser_smoke.py`. Set `CHROME_BIN` if Chrome is outside your PATH.
