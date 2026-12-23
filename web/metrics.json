@@ -1,0 +1,62 @@
+[
+  {
+    "lang": "en",
+    "mode": "bm25",
+    "known": 23,
+    "unknown": 5,
+    "recall3": 0.6956521739130435,
+    "mrr3": 0.6956521739130435,
+    "acceptedCorrect": 16,
+    "refused": 4
+  },
+  {
+    "lang": "en",
+    "mode": "trigram",
+    "known": 23,
+    "unknown": 5,
+    "recall3": 0.9565217391304348,
+    "mrr3": 0.9057971014492753,
+    "acceptedCorrect": 16,
+    "refused": 4
+  },
+  {
+    "lang": "en",
+    "mode": "hybrid",
+    "known": 23,
+    "unknown": 5,
+    "recall3": 0.9565217391304348,
+    "mrr3": 0.8768115942028984,
+    "acceptedCorrect": 16,
+    "refused": 4
+  },
+  {
+    "lang": "ar",
+    "mode": "bm25",
+    "known": 23,
+    "unknown": 5,
+    "recall3": 0.6956521739130435,
+    "mrr3": 0.6956521739130435,
+    "acceptedCorrect": 16,
+    "refused": 4
+  },
+  {
+    "lang": "ar",
+    "mode": "trigram",
+    "known": 23,
+    "unknown": 5,
+    "recall3": 0.782608695652174,
+    "mrr3": 0.7608695652173914,
+    "acceptedCorrect": 17,
+    "refused": 4
+  },
+  {
+    "lang": "ar",
+    "mode": "hybrid",
+    "known": 23,
+    "unknown": 5,
+    "recall3": 0.782608695652174,
+    "mrr3": 0.7608695652173914,
+    "acceptedCorrect": 17,
+    "refused": 4
+  }
+]
