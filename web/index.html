@@ -1,18 +1,30 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>DocTrellis · دليل المجتمع</title>
+<title>DocTrellis · Source reader</title>
 <style>
 *{box-sizing:border-box}body{color:#202e37;background:#f6f5f1;font:17px/1.65 Arial,system-ui;margin:0}main,header,footer{margin:auto;max-width:1150px;padding:0 4%}header,footer,.row,nav,form,.samples{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header,footer{padding-block:20px;border-bottom:1px solid #d1d8d9}header b{font:bold 24px Georgia;letter-spacing:-1px}a{color:#125d77;text-underline-offset:4px;font-weight:600}nav{gap:17px}h1{font:500 clamp(32px,4.5vw,55px)/1.3 Georgia,Arial;margin:32px 0 10px}p{margin:6px 0 16px}small,p,footer{color:#536571}small,footer,nav{font-size:15px}button,input,select,.load{border-radius:9px;border:1px solid #bfcdd0;padding:10px 15px;color:inherit;background:white;cursor:pointer;font:inherit}button:hover,.load:hover{border-color:#14647e}#go,.load{background:#11465c;color:white;border:0}input{flex:1;min-width:0;cursor:text}form{padding:8px;background:white;border:1px solid #99afb8;border-radius:15px;box-shadow:0 6px 16px #1434480b;flex-wrap:nowrap}form input{border:0;width:100%}.samples{justify-content:start;margin:14px 0 25px}.samples button{border-radius:30px;font-size:15px;padding:6px 14px}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:22px;align-items:start}
 aside,article,details{padding:20px;background:white;border:1px solid #d6dedd;border-radius:15px;margin-bottom:15px}
 h2{font-size:20px;margin:0 0 12px}h3{margin:5px 0;font-size:18px}aside select,aside button,.load{display:block;width:100%;margin:9px 0;text-align:center}.load input{position:absolute;opacity:0;padding:0;width:1px;height:1px}.load:focus-within{outline:3px solid #ca7410}article{overflow-wrap:anywhere}article:first-child{border-top:4px solid #178a73}article p{white-space:pre-wrap;color:#1c303c;line-height:1.9}article small{color:#116253}summary{cursor:pointer;font-weight:bold}#status{font-weight:bold;margin:0 0 12px}#feedback{color:#943f23}#source{color:#156951}#demo{color:#99501a}footer{border-top:1px solid #d1d8d9;border-bottom:0}table{width:100%;text-align:start;min-width:540px;font:15px/1.6 Arial}td,th{padding:7px;border-bottom:1px solid #d6dedd;text-align:left}.scroll{overflow:auto}
 @media(max-width:770px){.layout{display:flex;flex-direction:column;gap:5px}.layout>*{width:100%}aside{order:-1}aside button,.load,aside select{padding:8px;font-size:15px}aside button,.load{margin:5px 0}aside{padding:13px}header b{font-size:21px}nav{font-size:14px;gap:8px}header,footer{padding-block:14px}.samples{margin-bottom:12px}h1{margin-top:20px}form input{padding:10px 4px}article{padding:14px}}
+
+.field{margin:0;min-width:0}.field img{display:block;object-fit:cover;width:100%}
+.field figcaption,.field a{font:15px/1.5 Arial,sans-serif;color:inherit;overflow-wrap:anywhere}
+.field figcaption{margin-top:6px}small,footer,button,label{font-size:16px}
+
+body{background:#f6f3ec;color:#252f29}header{border-bottom:2px solid #252f29}
+header b{font:bold 29px Georgia}.reading{display:grid;grid-template-columns:1fr 29%;align-items:center;gap:5%;padding:26px 0 32px}
+h1{font:normal clamp(37px,4vw,56px)/1.12 Georgia;letter-spacing:-.03em;margin:0}
+.field img{height:215px;object-position:45% 55%}article,aside,details,.load,button,select,input{border-radius:2px}
+article{border:none;border-left:4px solid #a1492c;background:#fffdf8}article h3{font:26px/1.2 Georgia;color:#683322}
+article p{font:19px/1.55 Georgia}aside{background:#e5ebe1;border:0}small,#status,.samples button,.load{font-size:16px}
+@media(max-width:800px){.reading{display:block}.field img{height:132px}.field{margin-top:16px}aside{order:0}.samples{gap:6px}}
 </style></head><body>
-<header><b dir="ltr">❖ DocTrellis</b><nav><a id="pilot" href="https://github.com/Mustafa-elsherif/DocTrellis/blob/main/SERVICES.md"></a><button id="lang">English</button></nav></header>
-<main><h1 id="headline"></h1><p id="demo"></p>
+<header><b dir="ltr">DocTrellis</b><nav><a id="pilot" href="https://github.com/Mustafa-elsherif/DocTrellis/blob/main/SERVICES.md"></a></nav></header>
+<main><div class="reading"><div><h1 id="headline"></h1><p id="demo"></p>
 <form><input id="q" dir="auto" maxlength="300" required><button id="go"></button></form>
-<div class="samples"></div><div class="layout">
+<div class="samples"></div></div><figure class="field"><img src="docs.jpg" alt="A shelving unit of paper records"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Shelves-of-file-folders.jpg">Alex Gorzen</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></figcaption></figure></div><div class="layout">
 <div><div role="status" id="status"></div><div id="results"></div></div>
 <aside><h2 id="shelf"></h2><p id="source"></p><label class="load"><span id="pick"></span><input type="file" id="upload" accept=".txt,.md" multiple></label><button id="reset"></button><div role="alert" id="feedback"></div>
 <p id="privacy"></p><label for="mode" id="method"></label><select id="mode"><option value="hybrid">Hybrid · RRF</option><option value="bm25">BM25</option><option value="trigram">Character trigrams</option></select></aside>

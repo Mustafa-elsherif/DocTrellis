@@ -1,5 +1,9 @@
 # DocTrellis
 
+English interface. Search the bilingual handbook in English or Arabic. Demo passages use the script of the query. Imported documents stay on your device and their original wording is preserved.
+
+![Live DocTrellis interface](docs/workbench.jpg)
+
 [Open demo](https://mustafa-elsherif.github.io/DocTrellis/) · [Paid integration](SERVICES.md) · [Releases](https://github.com/Mustafa-elsherif/DocTrellis/releases) · [Tests](https://github.com/Mustafa-elsherif/DocTrellis/actions)
 
 [Security](SECURITY.md) · [Evaluation](web/metrics.json)
@@ -13,11 +17,10 @@ node --test
 
 By [Mustafa ElSherif](https://github.com/Mustafa-elsherif) under MIT.
 
-![Top-three retrieval on authored probes](docs/results.svg)
+
 
 ## [Open the Arabic and English demo](https://mustafa-elsherif.github.io/DocTrellis/)
 
-جرّب البحث بالعربي أو الإنجليزي في دليل تجريبي خيالي، أو اختار ملفاتك النصية من الموبايل. كل نتيجة بتعرض اسم الملف ورقم بداية المقطع. لو السؤال ملوش دليل كافي، البحث ممكن يمتنع عن عرض نتيجة. راجع النص بنفسك قبل الاعتماد عليه.
 
 Open local UTF-8 `.md` or `.txt` files. Selecting files replaces the demo index. Nothing is uploaded by the search interface. Reload the tab to clear the collection. The demo contains original fictional examples for accessibility, study support, food distribution, repair and volunteering. No real support program is represented.
 
@@ -67,3 +70,7 @@ The server uses local stdio and rebuilds the bounded index per request. Your con
 ## Browser checks
 
 CI runs the main interaction at 390 × 844 and 1366 × 900 before deployment. To reproduce locally, install Playwright 1.56.0 and Google Chrome, then run `python tests/browser_smoke.py`. Set `CHROME_BIN` if Chrome is outside your PATH.
+
+## Image credit
+
+Photograph · [A shelving unit of paper records](https://commons.wikimedia.org/wiki/File:Shelves-of-file-folders.jpg) by Alex Gorzen, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0). Resized and cropped for display under the same terms. The photograph is illustrative and separate from the benchmark data.

@@ -12,10 +12,12 @@ def exercise(page, width):
     page.on('pageerror', lambda err: errors.append(str(err)))
     page.set_default_timeout(8000)
     page.goto(f'http://127.0.0.1:{http.server_port}/', wait_until='networkidle')
+    assert page.locator("html").get_attribute("lang") == "en"
+    assert page.locator("#lang").count() == 0
+    assert page.locator(".field img").evaluate("x=>x.naturalWidth>0")
     assert not errors, errors
     assert page.evaluate('document.documentElement.scrollWidth') <= width
     assert 'access.md' in page.inner_text('#results')
-    page.click('#lang')
     assert page.locator('html').get_attribute('dir')=='ltr'
     page.set_input_files('#upload',{'name':'test.md','mimeType':'text/markdown','buffer':'# Community\nبحث تجريبي <script>alert(1)</script>'.encode()})
     page.wait_for_selector('#source:has-text("1 searchable")')
