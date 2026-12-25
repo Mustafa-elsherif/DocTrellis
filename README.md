@@ -15,6 +15,10 @@ By [Mustafa ElSherif](https://github.com/Mustafa-elsherif) under MIT.
 
 ![Top-three retrieval on authored probes](docs/results.svg)
 
+## How it works
+
+![How it works. Handbooks: Text and Markdown are cut into passages, with file and line. Two rankers: BM25 for words, character trigrams for spelling. Fusion: Reciprocal ranks are added. Quotation: The original passage, its file and its line (Nothing fits: it says so).](docs/diagrams/how-it-works.webp)
+
 ## [Open the Arabic and English demo](https://mustafa-elsherif.github.io/DocTrellis/)
 
 جرّب البحث بالعربي أو الإنجليزي في دليل تجريبي خيالي، أو اختار ملفاتك النصية من الموبايل. كل نتيجة بتعرض اسم الملف ورقم بداية المقطع. لو السؤال ملوش دليل كافي، البحث ممكن يمتنع عن عرض نتيجة. راجع النص بنفسك قبل الاعتماد عليه.
@@ -31,6 +35,8 @@ Open local UTF-8 `.md` or `.txt` files. Selecting files replaces the demo index.
 ## Evaluation
 
 [56 authored questions](questions.json) include 23 answerable and five unsupported queries per language. Harder paraphrases and spelling errors were added after the initial checks. These are development probes, not an independent user study.
+
+![The right passage among the first three. Recall at 3 over 23 questions in each language.](docs/diagrams/results.webp)
 
 | Language | Method | Recall@3 | MRR@3 | Correct top result accepted |
 | --- | --- | ---: | ---: | ---: |
